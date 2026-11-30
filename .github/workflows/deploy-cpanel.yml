@@ -1,0 +1,93 @@
+# Builds the site and deploys it to the cPanel server.
+#
+# Runs on every push to main (and from the Actions tab). It does nothing until the repository
+# variable CPANEL_HOST is set, so Vercel keeps working on its own until the server is ready.
+#
+# Repository settings → Secrets and variables → Actions:
+#   Variables: CPANEL_HOST (e.g. server123.host.com), CPANEL_USER (cPanel username),
+#              CPANEL_PORT (SSH port, usually 22 or 21098), CPANEL_APP_DIR (e.g. lasuchampion-app),
+#              SITE_URL (e.g. https://new.lasuchampion.com)
+#   Secret:    CPANEL_SSH_KEY (the private key whose public half is authorised in cPanel → SSH Access)
+#
+# The site's settings live only on the server, in <CPANEL_APP_DIR>/.env. The build fetches that file
+# over SSH, so there is one copy of the database address and keys, not two.
+
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cpanel-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.CPANEL_HOST != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HOST: ${{ vars.CPANEL_HOST }}
+      SSH_USER: ${{ vars.CPANEL_USER }}
+      PORT: ${{ vars.CPANEL_PORT || '22' }}
+      APP_DIR: ${{ vars.CPANEL_APP_DIR || 'lasuchampion-app' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          printf 'Host cpanel\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/deploy_key\n  ServerAliveInterval 30\n' "$HOST" "$SSH_USER" "$PORT" > ~/.ssh/config
+
+      - name: Fetch the site settings from the server
+        run: |
+          scp cpanel:"$APP_DIR/.env" .env
+          grep -q '^DATABASE_URL=' .env || { echo "::error::$APP_DIR/.env on the server has no DATABASE_URL"; exit 1; }
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_OUTPUT: standalone
+
+      - name: Assemble
+        run: ./deploy/assemble.sh dist
+
+      - name: Upload and switch over
+        run: |
+          tar czf - -C dist build | ssh cpanel "set -e; cd '$APP_DIR'; rm -rf build-new; mkdir build-new; tar xzf - -C build-new --strip-components=1"
+          scp dist/app.js dist/package.json cpanel:"$APP_DIR/"
+          ssh cpanel "set -e; cd '$APP_DIR'; rm -rf build-old; if [ -d build ]; then mv build build-old; fi; mv build-new build; mkdir -p tmp; touch tmp/restart.txt"
+
+      - name: Check the site is up
+        if: ${{ vars.SITE_URL != '' }}
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${{ vars.SITE_URL }}/" || true)
+            echo "Attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::The site did not answer with 200 after deploying. The previous build is in $APP_DIR/build-old."
+          exit 1
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

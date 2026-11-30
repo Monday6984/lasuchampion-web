@@ -1,0 +1,8 @@
+{
+  "name": "lasuchampion-app",
+  "private": true,
+  "description": "cPanel wrapper for the LASU Champion Next.js build in ./build",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": { "start": "node app.js" }
+}

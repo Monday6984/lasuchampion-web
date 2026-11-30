@@ -41,6 +41,7 @@ const siteOrigins = [
   'https://www.lasuchampion.com',
   'https://lasuchampion.com',
   'https://lasuchampion-web.vercel.app',
+  'https://new.lasuchampion.com',
   ...(process.env.ADMIN_ORIGINS ?? '').split(','),
 ]
   .map((u) => (u ?? '').trim().replace(/\/+$/, ''))
