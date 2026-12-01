@@ -637,7 +637,7 @@ export interface Celebration {
   createdAt: string;
 }
 /**
- * Executives by session (e.g. 2026/2027). Set the current session in Site settings → About.
+ * Shown on About → Leadership. Editorial Board and Executives belong to a session (e.g. 2026/2027); set the current session in Site settings → About.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "excos".
@@ -646,13 +646,14 @@ export interface Exco {
   id: number;
   name: string;
   /**
-   * e.g. President, Editor-in-Chief
+   * e.g. Managing Editor, Principal
    */
   office: string;
+  group: 'editorial' | 'executives' | 'advisers' | 'student-affairs';
   /**
    * e.g. 2026/2027
    */
-  session: string;
+  session?: string | null;
   /**
    * Lower numbers show first (President = 1).
    */
@@ -1182,6 +1183,7 @@ export interface MembersSelect<T extends boolean = true> {
 export interface ExcosSelect<T extends boolean = true> {
   name?: T;
   office?: T;
+  group?: T;
   session?: T;
   order?: T;
   faculty?: T;
