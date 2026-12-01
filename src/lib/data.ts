@@ -2,7 +2,7 @@ import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
 import { cache } from 'react'
 
-import type { Issue, Media, Post, Section, SiteSetting, Tag, User } from '@/payload-types'
+import type { Album, Issue, Media, Post, Section, SiteSetting, Tag, User } from '@/payload-types'
 
 import { getTopViewed, getViewTotals } from './views'
 
@@ -223,6 +223,29 @@ export async function getIssueBySlug(slug: string) {
   return res.docs[0] ?? null
 }
 
+const liveAlbums = (): Where => ({ _status: { equals: 'published' } })
+
+export async function getAlbums() {
+  const p = await payload()
+  const res = await p.find({ collection: 'albums', where: liveAlbums(), sort: '-date', limit: 200, depth: 1, overrideAccess: false })
+  return res.docs
+}
+
+export async function getAlbumBySlug(slug: string) {
+  const p = await payload()
+  const res = await p.find({
+    collection: 'albums',
+    where: { and: [liveAlbums(), { slug: { equals: slug } }] },
+    limit: 1,
+    depth: 1,
+    overrideAccess: false,
+  })
+  return res.docs[0] ?? null
+}
+
+/** The album's chosen cover, or its first photo. */
+export const albumCover = (a: Album) => (a.cover && typeof a.cover === 'object' ? a.cover : (a.photos ?? []).find((x): x is Media => typeof x === 'object'))
+
 export async function getIssueReads(issues: Issue[]) {
   const p = await payload()
   const counted = await getViewTotals(p, 'issue', issues.map((i) => i.id))
@@ -264,7 +287,7 @@ export async function getActiveAds(placement: 'home' | 'article' | 'sidebar') {
 
 // ---------- helpers ----------
 
-export const mediaUrl = (media: number | Media | null | undefined, size?: 'card' | 'hero' | 'cover' | 'thumb') => {
+export const mediaUrl = (media: number | Media | null | undefined, size?: 'card' | 'hero' | 'cover' | 'thumb' | 'gallery') => {
   if (!media || typeof media !== 'object') return null
   return (size && media.sizes?.[size]?.url) || media.url || null
 }

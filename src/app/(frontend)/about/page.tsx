@@ -1,26 +1,23 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { getExcos, getSections, getSettings, mediaUrl } from '@/lib/data'
+import { AboutTabs } from '@/components/site/AboutTabs'
+import { getSections, getSettings } from '@/lib/data'
 import { founder, milestones, patrons, signOff, story, storyIntroCount } from '@/lib/our-story'
 
 export const revalidate = 300
 export const metadata: Metadata = {
   title: 'About LASU Champion',
-  description: 'LASU Champion Press Club: who we are, what we cover, and the executives who run the club.',
+  description: 'LASU Champion Press Club: how it began, the people who launched it, and what we cover.',
 }
 
 export default async function AboutPage() {
-  const [settings, excos, sections] = await Promise.all([getSettings(), getExcos(), getSections()])
-  const current = settings.currentExcoSession ?? ''
-  const now = excos.filter((e) => e.session === current).sort((a, b) => (a.order ?? 10) - (b.order ?? 10))
-  const past = new Map<string, typeof excos>()
-  for (const e of excos.filter((x) => x.session !== current)) past.set(e.session, [...(past.get(e.session) ?? []), e])
-  const pastSessions = [...past.keys()].sort().reverse()
+  const [settings, sections] = await Promise.all([getSettings(), getSections()])
   const history = (settings.history ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
 
   return (
     <>
+      <AboutTabs current="/about" />
       <section className="wrap about-hero">
         <div className="about-hero__copy">
           <span className="kick">About LASU Champion</span>
@@ -139,58 +136,18 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {now.length > 0 && (
-        <section aria-labelledby="exco-h" className="wrap section">
-          <div className="band-head">
-            <h2 id="exco-h">Current Executives · {current}</h2>
-          </div>
-          <div className="people-grid">
-            {now.map((e) => (
-              <div key={e.id} className="person">
-                <div className="ph ph--portrait">{mediaUrl(e.photo, 'card') && <img src={mediaUrl(e.photo, 'card') as string} alt="" loading="lazy" />}</div>
-                <span className="kick kick--sm">{e.office}</span>
-                <strong className="person__name">{e.name}</strong>
-                {e.faculty && <span className="meta">{e.faculty}</span>}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {pastSessions.length > 0 && (
-        <section aria-labelledby="past-h" className="wrap section past-execs">
-          <div className="band-head">
-            <h2 id="past-h">Past Executives</h2>
-          </div>
-          {pastSessions.map((s) => (
-            <details key={s} className="session">
-              <summary>{s} session</summary>
-              <ul>
-                {(past.get(s) ?? [])
-                  .sort((a, b) => (a.order ?? 10) - (b.order ?? 10))
-                  .map((e) => (
-                    <li key={e.id}>
-                      <strong>{e.office}:</strong> {e.name}
-                    </li>
-                  ))}
-              </ul>
-            </details>
-          ))}
-        </section>
-      )}
-
       <section className="navy-band">
         <div className="wrap navy-band__row">
           <h2 className="hd hd-l">Meet the people behind the stories</h2>
           <span className="btn-row">
-            <Link className="btn" href="/ambassadors">
+            <Link className="btn" href="/about/leadership">
+              Our leadership
+            </Link>
+            <Link className="btn light" href="/ambassadors">
               Our ambassadors
             </Link>
-            <Link className="btn light" href="/reporters">
+            <Link className="btn ghost-light" href="/reporters">
               Our reporters
-            </Link>
-            <Link className="btn ghost-light" href="/contact">
-              Contact us
             </Link>
           </span>
         </div>

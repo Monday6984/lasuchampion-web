@@ -1,17 +1,18 @@
 import type { MetadataRoute } from 'next'
 
-import { getIssues, getReporters, getSections, getStories, getTags } from '@/lib/data'
+import { getAlbums, getIssues, getReporters, getSections, getStories, getTags } from '@/lib/data'
 
 export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? ''
-  const [stories, issues, sections, tags, reporters] = await Promise.all([
+  const [stories, issues, sections, tags, reporters, albums] = await Promise.all([
     getStories({ limit: 5000, views: false }),
     getIssues(),
     getSections(),
     getTags(),
     getReporters(),
+    getAlbums(),
   ])
   const sectionSlug = new Map(sections.map((s) => [s.id, s.slug]))
   return [
@@ -26,6 +27,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site}/magazine`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${site}/tv`, changeFrequency: 'daily', priority: 0.6 },
     { url: `${site}/about`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${site}/about/mission`, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${site}/about/leadership`, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${site}/gallery`, changeFrequency: 'weekly', priority: 0.5 },
+    ...albums.map((a) => ({ url: `${site}/gallery/${a.slug}`, lastModified: a.updatedAt, priority: 0.4 })),
     { url: `${site}/ambassadors`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${site}/reporters`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${site}/advertise`, changeFrequency: 'monthly', priority: 0.4 },

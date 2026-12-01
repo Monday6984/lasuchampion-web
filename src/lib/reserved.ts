@@ -9,6 +9,7 @@ export const RESERVED_SLUGS = new Set([
   'brand',
   'contact',
   'forgot-password',
+  'gallery',
   'login',
   'logout',
   'magazine',

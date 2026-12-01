@@ -43,6 +43,9 @@ export async function Footer() {
           <Link href="/magazine">Magazine</Link>
           <Link href="/tv">Champion TV</Link>
           <Link href="/about">About</Link>
+          <Link href="/about/mission">Our mission</Link>
+          <Link href="/about/leadership">Leadership</Link>
+          <Link href="/gallery">Gallery</Link>
           <Link href="/ambassadors">Ambassadors</Link>
           <Link href="/reporters">Our Reporters</Link>
           <Link href="/advertise">Advertise</Link>

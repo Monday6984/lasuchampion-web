@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
+import { ABOUT_PAGES } from './AboutTabs'
+
 type SectionLink = { name: string; slug: string; main: boolean }
 type Headline = { title: string; slug: string }
 type Me = { name: string; username: string } | null
@@ -43,10 +45,10 @@ function Ticker({ items }: { items: Headline[] }) {
 export function HeaderClient({ sections, ticker }: { sections: SectionLink[]; ticker: Headline[] }) {
   const path = usePathname()
   const [open, setOpen] = useState(false)
-  const [more, setMore] = useState(false)
+  const [menu, setMenu] = useState<'more' | 'about' | null>(null)
   const [me, setMe] = useState<Me | undefined>(undefined)
   const [date, setDate] = useState('')
-  const moreRef = useRef<HTMLDivElement>(null)
+  const navRef = useRef<HTMLDivElement>(null)
 
   const main = sections.filter((s) => s.main)
   const extra = sections.filter((s) => !s.main)
@@ -63,19 +65,19 @@ export function HeaderClient({ sections, ticker }: { sections: SectionLink[]; ti
 
   useEffect(() => {
     setOpen(false)
-    setMore(false)
+    setMenu(null)
   }, [path])
 
   useEffect(() => {
-    if (!open && !more) return
+    if (!open && !menu) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false)
-        setMore(false)
+        setMenu(null)
       }
     }
     const onClick = (e: MouseEvent) => {
-      if (more && moreRef.current && !moreRef.current.contains(e.target as Node)) setMore(false)
+      if (menu && navRef.current && !navRef.current.contains(e.target as Node)) setMenu(null)
     }
     window.addEventListener('keydown', onKey)
     window.addEventListener('click', onClick)
@@ -85,7 +87,7 @@ export function HeaderClient({ sections, ticker }: { sections: SectionLink[]; ti
       window.removeEventListener('click', onClick)
       document.body.style.overflow = ''
     }
-  }, [open, more])
+  }, [open, menu])
 
   const account =
     me === undefined ? null : me ? (
@@ -147,7 +149,7 @@ export function HeaderClient({ sections, ticker }: { sections: SectionLink[]; ti
       </div>
 
       <nav aria-label="Sections" className="secnav">
-        <div className="wrap secnav__row">
+        <div className="wrap secnav__row" ref={navRef}>
           <Link href="/" className="secnav__link" aria-current={isActive('/') ? 'page' : undefined}>
             Home
           </Link>
@@ -157,20 +159,23 @@ export function HeaderClient({ sections, ticker }: { sections: SectionLink[]; ti
             </Link>
           ))}
           {extra.length > 0 && (
-            <div className="secnav__more" ref={moreRef}>
-              <button type="button" className="secnav__link" aria-expanded={more} aria-haspopup="true" onClick={() => setMore((m) => !m)}>
+            <div className="secnav__more">
+              <button type="button" className="secnav__link" aria-expanded={menu === 'more'} aria-haspopup="true" onClick={() => setMenu((m) => (m === 'more' ? null : 'more'))}>
                 More
                 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </button>
-              {more && (
+              {menu === 'more' && (
                 <div className="secnav__menu">
                   {extra.map((s) => (
                     <Link key={s.slug} href={`/${s.slug}`} aria-current={isActive(`/${s.slug}`) ? 'page' : undefined}>
                       {s.name}
                     </Link>
                   ))}
+                  <Link href="/gallery" aria-current={isActive('/gallery') ? 'page' : undefined}>
+                    Gallery
+                  </Link>
                   <Link href="/reporters">Our Reporters</Link>
                   <Link href="/ambassadors">Ambassadors</Link>
                 </div>
@@ -183,9 +188,30 @@ export function HeaderClient({ sections, ticker }: { sections: SectionLink[]; ti
           <Link href="/tv" className="secnav__link" aria-current={isActive('/tv') ? 'page' : undefined}>
             Champion TV
           </Link>
-          <Link href="/about" className="secnav__link" aria-current={isActive('/about') ? 'page' : undefined}>
-            About
-          </Link>
+          <div className="secnav__more">
+            <button
+              type="button"
+              className="secnav__link"
+              aria-expanded={menu === 'about'}
+              aria-haspopup="true"
+              aria-current={isActive('/about') ? 'page' : undefined}
+              onClick={() => setMenu((m) => (m === 'about' ? null : 'about'))}
+            >
+              About
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            {menu === 'about' && (
+              <div className="secnav__menu secnav__menu--right">
+                {ABOUT_PAGES.map((p) => (
+                  <Link key={p.href} href={p.href} aria-current={path === p.href ? 'page' : undefined}>
+                    {p.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </nav>
 
@@ -201,7 +227,12 @@ export function HeaderClient({ sections, ticker }: { sections: SectionLink[]; ti
           ))}
           <Link href="/magazine">Magazine</Link>
           <Link href="/tv">Champion TV</Link>
-          <Link href="/about">About</Link>
+          {ABOUT_PAGES.map((p) => (
+            <Link key={p.href} href={p.href} aria-current={path === p.href ? 'page' : undefined}>
+              {p.label}
+            </Link>
+          ))}
+          <Link href="/gallery">Gallery</Link>
           <Link href="/ambassadors">Ambassadors</Link>
           <Link href="/reporters">Our Reporters</Link>
           <Link href="/advertise">Advertise</Link>

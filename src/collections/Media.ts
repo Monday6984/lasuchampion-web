@@ -34,6 +34,8 @@ export const Media: CollectionConfig = {
       { name: 'card', width: 800, height: 500, position: 'centre' },
       { name: 'hero', width: 1600, height: undefined },
       { name: 'cover', width: 720, height: 960, position: 'centre' },
+      // Gallery thumbnails keep each photo's own shape (no crop).
+      { name: 'gallery', width: 800, height: undefined },
     ],
     adminThumbnail: 'card',
     focalPoint: true,

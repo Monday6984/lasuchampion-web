@@ -72,6 +72,7 @@ export interface Config {
     sections: Section;
     tags: Tag;
     issues: Issue;
+    albums: Album;
     media: Media;
     comments: Comment;
     celebrations: Celebration;
@@ -93,6 +94,7 @@ export interface Config {
     sections: SectionsSelect<false> | SectionsSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     issues: IssuesSelect<false> | IssuesSelect<true>;
+    albums: AlbumsSelect<false> | AlbumsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     comments: CommentsSelect<false> | CommentsSelect<true>;
     celebrations: CelebrationsSelect<false> | CelebrationsSelect<true>;
@@ -312,6 +314,14 @@ export interface Media {
       filesize?: number | null;
       filename?: string | null;
     };
+    gallery?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
   };
 }
 /**
@@ -486,6 +496,39 @@ export interface Issue {
    * e.g. /3d-flip-book/america-evolves-at-250/ — visitors to this old address are sent to this issue.
    */
   legacyPath?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Photo albums shown on the Gallery page. In Photos, use "Create new" → "Bulk upload" to add many pictures at once. A photo's caption comes from its Caption field.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "albums".
+ */
+export interface Album {
+  id: number;
+  /**
+   * The event or occasion, e.g. "Freshers Induction Summit 2026".
+   */
+  title: string;
+  /**
+   * Used in the page address. Leave empty to create it from the title.
+   */
+  slug?: string | null;
+  date: string;
+  /**
+   * Optional. One or two lines about the event.
+   */
+  description?: string | null;
+  /**
+   * Drag to reorder. The first photo is the album cover unless you choose one below.
+   */
+  photos: (number | Media)[];
+  /**
+   * Optional. Leave empty to use the first photo.
+   */
+  cover?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -745,6 +788,10 @@ export interface PayloadLockedDocument {
         value: number | Issue;
       } | null)
     | ({
+        relationTo: 'albums';
+        value: number | Album;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -922,6 +969,21 @@ export interface IssuesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "albums_select".
+ */
+export interface AlbumsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  date?: T;
+  description?: T;
+  photos?: T;
+  cover?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -975,6 +1037,16 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
         cover?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        gallery?:
           | T
           | {
               url?: T;
