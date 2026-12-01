@@ -5,7 +5,7 @@ import { AboutTabs } from '@/components/site/AboutTabs'
 import { missionLead, missionPullQuote, missionSections, missionSkills, motto } from '@/lib/mission'
 
 export const metadata: Metadata = {
-  title: 'Our mission · LASU Champion Press Club',
+  title: 'Our mission',
   description:
     'The mission of LASU Champion Press Club: equipping Lagos State University students with journalism and media skills, and promoting the image of the university.',
 }

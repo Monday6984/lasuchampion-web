@@ -7,7 +7,7 @@ import { founder } from '@/lib/our-story'
 
 export const revalidate = 300
 export const metadata: Metadata = {
-  title: 'Leadership · LASU Champion Press Club',
+  title: 'Leadership',
   description: 'The founder and the executives who lead LASU Champion Press Club, session by session.',
 }
 
