@@ -1,3 +1,4 @@
+import * as neonServerless from '@neondatabase/serverless'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
@@ -5,6 +6,7 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
+import ws from 'ws'
 
 import { Ambassadors } from './collections/Ambassadors'
 import { Celebrations } from './collections/Celebrations'
@@ -47,6 +49,27 @@ const siteOrigins = [
   .map((u) => (u ?? '').trim().replace(/\/+$/, ''))
   .filter((u, i, all) => u && all.indexOf(u) === i)
 
+const databaseUrl = process.env.DATABASE_URL || ''
+
+// Some shared hosts (Namecheap among them) block outgoing connections on Postgres's port 5432.
+// Neon's serverless driver reaches the same database over WebSockets on port 443 instead. It is used
+// for Neon whenever the site is not on Vercel (Vercel and local development keep the normal driver).
+// DB_TRANSPORT=tcp or =websocket forces one or the other.
+const useNeonWebSocket =
+  process.env.DB_TRANSPORT === 'websocket' ||
+  (/\.neon\.tech\b/.test(databaseUrl) && !process.env.VERCEL && process.env.DB_TRANSPORT !== 'tcp')
+if (useNeonWebSocket) {
+  neonServerless.neonConfig.webSocketConstructor = ws
+  // For testing against a local Postgres through a plain WebSocket relay (host:port/path).
+  const relay = process.env.NEON_WS_RELAY
+  if (relay) {
+    neonServerless.neonConfig.wsProxy = () => relay
+    neonServerless.neonConfig.useSecureWebSocket = false
+    neonServerless.neonConfig.pipelineTLS = false
+    neonServerless.neonConfig.pipelineConnect = false
+  }
+}
+
 export default buildConfig({
   // Left empty so the admin talks to whichever address it was opened on (not one fixed domain).
   // Links in emails, the sitemap and sharing use NEXT_PUBLIC_SITE_URL directly.
@@ -77,7 +100,8 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || '' },
+    pool: { connectionString: databaseUrl },
+    ...(useNeonWebSocket ? { pg: neonServerless as unknown as NonNullable<Parameters<typeof postgresAdapter>[0]['pg']> } : {}),
     // Production applies the committed migrations on start-up; local dev pushes schema changes directly.
     prodMigrations: migrations,
   }),

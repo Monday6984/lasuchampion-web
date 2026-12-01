@@ -17,6 +17,7 @@
     "copy:pdfjs": "node scripts/copy-pdfjs.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@payloadcms/db-postgres": "3.90.2",
     "@payloadcms/next": "3.90.2",
     "@payloadcms/richtext-lexical": "3.90.2",
@@ -33,12 +34,14 @@
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "react-pdf": "11.0.0",
-    "sharp": "0.35.4"
+    "sharp": "0.35.4",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
+    "@types/ws": "^8.18.2",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.3.3",
     "prettier": "^3.4.2",
