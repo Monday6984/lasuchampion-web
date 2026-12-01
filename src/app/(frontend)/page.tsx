@@ -68,6 +68,10 @@ export default async function HomePage() {
         </section>
       )}
 
+      <div className="wrap home-ad home-ad--1">
+        <AdSlot placement="home" />
+      </div>
+
       {columns.some((c) => c.stories.length) && (
         <section aria-label="Section highlights" className="wrap section-columns">
           {columns.map(({ section, stories }) => (
@@ -86,10 +90,6 @@ export default async function HomePage() {
           ))}
         </section>
       )}
-
-      <div className="wrap" style={{ paddingBottom: 48 }}>
-        <AdSlot placement="home" />
-      </div>
 
       {celebrationsSection && celebrations.length > 0 && (
         <section aria-labelledby="cel-h" className="celebrations-band">
@@ -124,6 +124,10 @@ export default async function HomePage() {
       )}
 
       <TvStrip />
+
+      <div className="wrap home-ad home-ad--2">
+        <AdSlot placement="home-2" />
+      </div>
 
       {issue && (
         <section aria-labelledby="mag-h" className="wrap mag-feature">

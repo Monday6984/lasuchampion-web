@@ -273,7 +273,7 @@ export const getSettings = cache(async (): Promise<SiteSetting> => {
   return p.findGlobal({ slug: 'site-settings', depth: 1 })
 })
 
-export async function getActiveAds(placement: 'home' | 'article' | 'sidebar') {
+export async function getActiveAds(placement: 'home' | 'home-2' | 'article' | 'sidebar') {
   const settings = await getSettings()
   const now = Date.now()
   return (settings.ads ?? []).filter(

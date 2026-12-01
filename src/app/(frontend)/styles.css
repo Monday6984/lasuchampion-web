@@ -2393,7 +2393,8 @@ h4 {
   text-transform: uppercase;
   color: var(--muted);
 }
-.ad--home {
+.ad--home,
+.ad--home-2 {
   max-width: 970px;
   margin: 0 auto;
   width: 100%;
@@ -3240,4 +3241,37 @@ h4 {
   font-weight: 700;
   font-size: 56px;
   letter-spacing: 0.04em;
+}
+
+/* Leadership: Editorial Board in 4 columns, advisers in 3 */
+.people-grid--4,
+.people-grid--3 {
+  gap: 32px 24px;
+}
+.people-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.people-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 960px) {
+  .people-grid--4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .people-grid--4,
+  .people-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+}
+
+/* Homepage ad spaces */
+.home-ad--1 {
+  padding-bottom: 40px;
+}
+.home-ad--2 {
+  padding-top: 48px;
+  padding-bottom: 8px;
 }

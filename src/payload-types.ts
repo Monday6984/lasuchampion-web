@@ -1352,7 +1352,7 @@ export interface SiteSetting {
   ads?:
     | {
         advertiser: string;
-        placement: 'home' | 'article' | 'sidebar';
+        placement: 'home' | 'home-2' | 'article' | 'sidebar';
         /**
          * Homepage: 1940 × 500 px. In stories: 1456 × 180 px. Sidebar: 600 × 500 px. Shown in full, never cropped.
          */

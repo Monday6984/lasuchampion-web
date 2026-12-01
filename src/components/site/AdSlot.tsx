@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { getActiveAds, mediaUrl } from '@/lib/data'
 
-type Placement = 'home' | 'article' | 'sidebar'
+type Placement = 'home' | 'home-2' | 'article' | 'sidebar'
 
 /**
  * An advert slot. Shows a paid ad from Site settings → Ad slots when one is running for this
@@ -32,15 +32,20 @@ export async function AdSlot({ placement }: { placement: Placement }) {
   )
 }
 
+const HOUSE_TITLES: Record<Placement, string> = {
+  home: 'Reach students, staff and alumni across LASU',
+  'home-2': 'Put your brand in front of thousands of LASUites',
+  article: 'Your brand could be here',
+  sidebar: 'Your brand could be here',
+}
+
 /** LASU Champion's own banner: fills the slot until an advertiser books it. */
 function HouseAd({ placement }: { placement: Placement }) {
   return (
     <Link href="/advertise" className={`house-ad house-ad--${placement}`}>
       <span className="house-ad__copy">
         <span className="house-ad__kicker">Advertise with LASU Champion</span>
-        <span className="house-ad__title">
-          {placement === 'home' ? 'Reach students, staff and alumni across LASU' : 'Your brand could be here'}
-        </span>
+        <span className="house-ad__title">{HOUSE_TITLES[placement]}</span>
         {placement !== 'article' && <span className="house-ad__sub">Website · Magazine · Champion TV · Celebrations</span>}
       </span>
       <span className="house-ad__cta">See ad options →</span>

@@ -131,7 +131,8 @@ export const SiteSettings: GlobalConfig = {
                       type: 'select',
                       required: true,
                       options: [
-                        { label: 'Homepage banner', value: 'home' },
+                        { label: 'Homepage banner 1 (below top stories)', value: 'home' },
+                        { label: 'Homepage banner 2 (lower down)', value: 'home-2' },
                         { label: 'In stories', value: 'article' },
                         { label: 'Sidebar (section pages)', value: 'sidebar' },
                       ],

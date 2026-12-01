@@ -93,7 +93,7 @@ export default async function LeadershipPage() {
           <div className="band-head">
             <h2 id={`g-${g.value}`}>{g.bySession && current ? `${g.label} · ${current}` : g.label}</h2>
           </div>
-          <div className="people-grid">
+          <div className={`people-grid ${g.value === 'editorial' || g.value === 'executives' ? 'people-grid--4' : 'people-grid--3'}`}>
             {g.people.map((p) => (
               <Person key={p.id} person={p} />
             ))}
