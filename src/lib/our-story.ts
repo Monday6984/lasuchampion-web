@@ -40,7 +40,6 @@ export const milestones: Milestone[] = [
     year: '2025',
     title: 'The revival',
     text: 'LASU Champion Press Club officially approved on 19 March 2025, with the support of the Dean of Student Affairs and his team.',
-    person: { name: 'Professor Abiodun Fatai Abatan', role: 'Dean of Student Affairs', photo: '/about/abiodun-fatai-abatan.jpg' },
   },
 ]
 
