@@ -70,18 +70,6 @@ export default async function LeadershipPage() {
         <p className="standfirst">The people who guide the club, edit the magazine and support its work at Lagos State University.</p>
       </section>
 
-      <section className="wrap leadership-founder" aria-label="Founder">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={founder.photo} alt={founder.name} width={640} height={800} />
-        <div>
-          <span className="kick kick--sm">Founder</span>
-          <strong className="hd hd-m">{founder.name}</strong>
-          <p className="meta">
-            Conceived the vision in 1987 and revived the club in 2025. <Link href="/about">Read his story</Link>
-          </p>
-        </div>
-      </section>
-
       {groups.length === 0 && (
         <section className="wrap section">
           <p className="empty">The club&apos;s leadership will be listed here soon.</p>
@@ -120,6 +108,18 @@ export default async function LeadershipPage() {
           ))}
         </section>
       )}
+
+      <section className="wrap leadership-founder" aria-label="Founder">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={founder.photo} alt={founder.name} width={640} height={800} />
+        <div>
+          <span className="kick kick--sm">Founder</span>
+          <strong className="hd hd-m">{founder.name}</strong>
+          <p className="meta">
+            Conceived the vision in 1987 and revived the club in 2025. <Link href="/about">Read his story</Link>
+          </p>
+        </div>
+      </section>
     </>
   )
 }

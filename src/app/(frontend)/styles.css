@@ -3275,3 +3275,11 @@ h4 {
   padding-top: 48px;
   padding-bottom: 8px;
 }
+
+/* Founder strip sits quietly at the end of the Leadership page. */
+.leadership-founder {
+  margin-top: 8px;
+  padding-top: 28px;
+  padding-bottom: 56px;
+  border-top: 1px solid var(--rule, #ddd);
+}
