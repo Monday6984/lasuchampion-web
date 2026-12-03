@@ -206,7 +206,7 @@ export async function loadDefaults(payload: Payload) {
     data: {
       adOptions: settings.adOptions?.length ? settings.adOptions : adOptions,
       social: settings.social?.length ? settings.social : social,
-      contactEmail: settings.contactEmail || 'lasuchampion@gmail.com',
+      contactEmail: settings.contactEmail || 'info@lasuchampion.com',
       partnersEmail: settings.partnersEmail || 'info@lasuchampion.com',
       replyTime: settings.replyTime || '2 working days',
       defaultsLoaded: true,
