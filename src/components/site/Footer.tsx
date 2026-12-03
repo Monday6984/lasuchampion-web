@@ -41,7 +41,7 @@ export async function Footer() {
         <nav aria-label="LASU Champion" className="footer-col">
           <span className="footer-label">LASU Champion</span>
           <Link href="/magazine">Magazine</Link>
-          <Link href="/tv">Champion TV</Link>
+          <Link href="/tv">LASU Champion TV</Link>
           <Link href="/about">About</Link>
           <Link href="/about/mission">Our mission</Link>
           <Link href="/about/leadership">Leadership</Link>

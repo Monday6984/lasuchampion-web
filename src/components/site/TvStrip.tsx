@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { payload } from '@/lib/data'
 import { getVideos, thumb } from '@/lib/youtube'
 
-/** Homepage: the three newest Champion TV videos, on a dark band (can be switched off in Site settings). */
+/** Homepage: the three newest LASU Champion TV videos, on a dark band (can be switched off in Site settings). */
 export async function TvStrip() {
   const { channel, videos } = await getVideos(await payload())
   if (!channel.onHomepage || !videos.length) return null
@@ -13,7 +13,7 @@ export async function TvStrip() {
     <section aria-labelledby="tv-strip-h" className="tv-band">
       <div className="wrap">
       <div className="band-head band-head--light">
-        <h2 id="tv-strip-h">Champion TV</h2>
+        <h2 id="tv-strip-h">LASU Champion TV</h2>
         <Link href="/tv" className="band-head__more">
           Watch more →
         </Link>

@@ -162,8 +162,8 @@ export const SECTIONS: SectionDef[] = [
 const adOptions = [
   { title: 'Website banners', blurb: 'Your banner on the homepage, inside stories or beside section pages.' },
   { title: 'Sponsored stories', blurb: 'A story about your business, event or programme, clearly labelled as sponsored.' },
-  { title: 'Magazine pages', blurb: 'A full or half page in the LASU Champion magazine, read online and downloaded.' },
-  { title: 'Celebration announcements', blurb: 'Birthdays, weddings, graduations and more, featured on the Celebrations page.' },
+  { title: 'Magazine pages', blurb: 'A full or half page in the LASU Champion magazine, read online and download.' },
+  { title: 'Celebration announcements', blurb: 'Birthdays, weddings, graduations and more, to be featured on the Celebrations page.' },
 ]
 
 const social = [
@@ -207,7 +207,7 @@ export async function loadDefaults(payload: Payload) {
       adOptions: settings.adOptions?.length ? settings.adOptions : adOptions,
       social: settings.social?.length ? settings.social : social,
       contactEmail: settings.contactEmail || 'lasuchampion@gmail.com',
-      partnersEmail: settings.partnersEmail || 'lasuchampion@gmail.com',
+      partnersEmail: settings.partnersEmail || 'info@lasuchampion.com',
       replyTime: settings.replyTime || '2 working days',
       defaultsLoaded: true,
     },

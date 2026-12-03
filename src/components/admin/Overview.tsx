@@ -181,7 +181,7 @@ export async function Overview({ user }: { user?: { id?: number | string; role?:
           <p style={label}>{issue ? `Issue ${issue.issueNumber}: ${issue.title}` : 'No issue released yet'}</p>
         </div>
         <div style={card}>
-          <p style={label}>Video plays · Champion TV</p>
+          <p style={label}>Video plays · LASU Champion TV</p>
           <p style={big}>{fmt(videoPlays)}</p>
           <p style={label}>{change(videoPlays, videoPlaysPrev)}</p>
         </div>

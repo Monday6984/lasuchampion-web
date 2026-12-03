@@ -126,7 +126,7 @@ export default async function AboutPage() {
             <span>Issues you can read online or download.</span>
           </Link>
           <Link href="/tv" className="what">
-            <span className="what__title">Champion TV</span>
+            <span className="what__title">LASU Champion TV</span>
             <span>Video reports on YouTube.</span>
           </Link>
           <Link href="/reporters" className="what">

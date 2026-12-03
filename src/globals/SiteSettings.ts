@@ -77,7 +77,7 @@ export const SiteSettings: GlobalConfig = {
               label: 'Intro',
               type: 'textarea',
               defaultValue:
-                'LASU Champion reaches students, staff, alumni and the community around Lagos State University: on the website, in the magazine and on Champion TV.',
+                'LASU Champion reaches students, staff, alumni and the community around Lagos State University: on the website, in the magazine and on LASU Champion TV.',
             },
             {
               name: 'audience',
@@ -215,14 +215,14 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
-          label: 'Champion TV',
+          label: 'LASU Champion TV',
           fields: [
             {
               name: 'youtubeChannel',
               label: 'YouTube channel link',
               type: 'text',
               defaultValue: 'https://www.youtube.com/@LASUChampionTV',
-              admin: { description: 'Champion TV and the homepage strip show the newest videos from this channel automatically.' },
+              admin: { description: 'LASU Champion TV and the homepage strip show the newest videos from this channel automatically.' },
             },
             { name: 'youtubeChannelId', type: 'text', admin: { hidden: true } },
             { name: 'tvOnHomepage', label: 'Show the newest videos on the homepage', type: 'checkbox', defaultValue: true },

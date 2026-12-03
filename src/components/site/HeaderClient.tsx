@@ -186,7 +186,7 @@ export function HeaderClient({ sections, ticker }: { sections: SectionLink[]; ti
             Magazine
           </Link>
           <Link href="/tv" className="secnav__link" aria-current={isActive('/tv') ? 'page' : undefined}>
-            Champion TV
+            LASU Champion TV
           </Link>
           <div className="secnav__more">
             <button
@@ -226,7 +226,7 @@ export function HeaderClient({ sections, ticker }: { sections: SectionLink[]; ti
             </Link>
           ))}
           <Link href="/magazine">Magazine</Link>
-          <Link href="/tv">Champion TV</Link>
+          <Link href="/tv">LASU Champion TV</Link>
           {ABOUT_PAGES.map((p) => (
             <Link key={p.href} href={p.href} aria-current={path === p.href ? 'page' : undefined}>
               {p.label}

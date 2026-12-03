@@ -7,7 +7,7 @@ import { telHref } from '@/lib/text'
 export const revalidate = 300
 export const metadata: Metadata = {
   title: 'Advertise with LASU Champion',
-  description: 'Reach students, staff, alumni and the community around Lagos State University on the website, in the magazine and on Champion TV.',
+  description: 'Reach students, staff, alumni and the community around Lagos State University on the website, in the magazine and on LASU Champion TV.',
 }
 
 export default async function AdvertisePage() {

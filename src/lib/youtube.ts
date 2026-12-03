@@ -1,5 +1,5 @@
 /**
- * Champion TV: the newest videos from the YouTube channel, read from YouTube's public feed
+ * LASU Champion TV: the newest videos from the YouTube channel, read from YouTube's public feed
  * (no API key, no cost). The feed lists the channel's latest ~15 uploads.
  *
  * - Pages read it through Next's fetch cache, refreshed about every hour.

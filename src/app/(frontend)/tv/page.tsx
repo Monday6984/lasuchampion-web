@@ -8,7 +8,7 @@ import { getVideos } from '@/lib/youtube'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Champion TV',
+  title: 'LASU Champion TV',
   description: 'The newest videos from LASU Champion TV on YouTube: campus reports, interviews and events.',
   alternates: { canonical: '/tv' },
 }
@@ -25,7 +25,7 @@ export default async function TvPage() {
             On YouTube
           </span>
           <h1 id="tv-h" className="hd hd-xl">
-            Champion TV
+            LASU Champion TV
           </h1>
           <p className="standfirst" style={{ color: '#D5DCE6' }}>
             Campus reports, interviews and events from the LASU Champion team. New videos appear here as soon as they&apos;re on the channel.

@@ -46,7 +46,7 @@ function HouseAd({ placement }: { placement: Placement }) {
       <span className="house-ad__copy">
         <span className="house-ad__kicker">Advertise with LASU Champion</span>
         <span className="house-ad__title">{HOUSE_TITLES[placement]}</span>
-        {placement !== 'article' && <span className="house-ad__sub">Website · Magazine · Champion TV · Celebrations</span>}
+        {placement !== 'article' && <span className="house-ad__sub">Website · Magazine · LASU Champion TV · Celebrations</span>}
       </span>
       <span className="house-ad__cta">See ad options →</span>
     </Link>

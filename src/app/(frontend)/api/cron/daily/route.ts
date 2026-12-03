@@ -7,7 +7,7 @@ import { saveVideoCopy } from '@/lib/youtube'
 
 /**
  * Runs once a day (vercel.json → crons; Vercel Hobby allows one run a day).
- * Refreshes listings for stories and issues scheduled for today, saves a copy of the Champion TV
+ * Refreshes listings for stories and issues scheduled for today, saves a copy of the LASU Champion TV
  * video list, then sends the day's emails (alerts for scheduled stories, new-issue notices and the
  * daily digest) within the daily email allowance.
  */
@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   revalidate('/', '/[...path]', '/magazine', '/rss.xml', '/sitemap.xml')
 
   const p = await payload()
-  // Keep a saved copy of the Champion TV video list, used if YouTube is ever unreachable.
+  // Keep a saved copy of the LASU Champion TV video list, used if YouTube is ever unreachable.
   const tv = await saveVideoCopy(p).catch((err) => ({ error: String(err) }))
 
   const result = await runDailyEmails(p)

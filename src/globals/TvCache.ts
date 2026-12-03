@@ -4,11 +4,11 @@ import { anyone, isAdmin } from '../access'
 
 /**
  * The last video list read from YouTube, saved by the daily job.
- * The Champion TV page uses it only if YouTube can't be reached, so the page never goes blank.
+ * The LASU Champion TV page uses it only if YouTube can't be reached, so the page never goes blank.
  */
 export const TvCache: GlobalConfig = {
   slug: 'tv-cache',
-  label: 'Champion TV (saved copy)',
+  label: 'LASU Champion TV (saved copy)',
   admin: { hidden: true },
   access: { read: anyone, update: isAdmin },
   fields: [

@@ -12,7 +12,7 @@ const date = (iso: string) =>
   iso ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Lagos' }).format(new Date(iso)) : ''
 
 /**
- * The Champion TV player: the chosen video large at the top (the newest by default, or the one
+ * The LASU Champion TV player: the chosen video large at the top (the newest by default, or the one
  * in the link, e.g. /tv#v=VIDEO_ID), and the rest as a grid below. The YouTube player only loads
  * when a video is played, so the page stays fast. Each play started here is counted in the admin.
  */
