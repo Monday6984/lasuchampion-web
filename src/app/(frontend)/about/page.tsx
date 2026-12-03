@@ -48,7 +48,6 @@ export default async function AboutPage() {
             <h2 id="story-h" className="hd hd-xl">
               A vision conceived in 1987
             </h2>
-            <blockquote className="founder__pull">To make LASU great is a task that must be done!</blockquote>
             {story.slice(0, storyIntroCount).map((p, i) => (
               <p key={i} className="body-text">
                 {p}
