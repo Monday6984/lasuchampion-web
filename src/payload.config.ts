@@ -13,6 +13,7 @@ import { Celebrations } from './collections/Celebrations'
 import { Comments } from './collections/Comments'
 import { DailyViews } from './collections/DailyViews'
 import { Enquiries } from './collections/Enquiries'
+import { ReporterApplications } from './collections/ReporterApplications'
 import { Excos } from './collections/Excos'
 import { Gallery } from './collections/Gallery'
 import { Issues } from './collections/Issues'
@@ -94,7 +95,7 @@ export default buildConfig({
       },
     },
   },
-  collections: [Posts, Sections, Tags, Issues, Gallery, Media, Comments, Celebrations, Users, Members, Excos, Ambassadors, Enquiries, Subscribers, DailyViews],
+  collections: [Posts, Sections, Tags, Issues, Gallery, Media, Comments, Celebrations, Users, Members, Excos, Ambassadors, Enquiries, ReporterApplications, Subscribers, DailyViews],
   globals: [SiteSettings, TvCache, EmailUsage],
   email: resendAdapter(),
   editor: lexicalEditor(),

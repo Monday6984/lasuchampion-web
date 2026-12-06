@@ -81,6 +81,7 @@ export interface Config {
     excos: Exco;
     ambassadors: Ambassador;
     enquiries: Enquiry;
+    'reporter-applications': ReporterApplication;
     subscribers: Subscriber;
     'daily-views': DailyView;
     'payload-kv': PayloadKv;
@@ -103,6 +104,7 @@ export interface Config {
     excos: ExcosSelect<false> | ExcosSelect<true>;
     ambassadors: AmbassadorsSelect<false> | AmbassadorsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    'reporter-applications': ReporterApplicationsSelect<false> | ReporterApplicationsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     'daily-views': DailyViewsSelect<false> | DailyViewsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -703,6 +705,35 @@ export interface Enquiry {
   createdAt: string;
 }
 /**
+ * People who applied to write for LASU Champion. Set Status to "Approved" and save to create their reporter account. Without site email, open their account afterwards and give them a temporary password privately.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reporter-applications".
+ */
+export interface ReporterApplication {
+  id: number;
+  status: 'new' | 'approved' | 'declined';
+  /**
+   * Created when the application is approved.
+   */
+  account?: (number | null) | User;
+  name: string;
+  email: string;
+  phone?: string | null;
+  faculty?: string | null;
+  department?: string | null;
+  level?: string | null;
+  interests?: string | null;
+  why: string;
+  samples?: string | null;
+  /**
+   * Only admins see this.
+   */
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Newsletter sign-ups from people without a member account. They get the daily digest of new stories and a note when a magazine issue comes out. Untick "Active" to stop emailing someone.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -823,6 +854,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'enquiries';
         value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'reporter-applications';
+        value: number | ReporterApplication;
       } | null)
     | ({
         relationTo: 'subscribers';
@@ -1225,6 +1260,26 @@ export interface EnquiriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reporter-applications_select".
+ */
+export interface ReporterApplicationsSelect<T extends boolean = true> {
+  status?: T;
+  account?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  faculty?: T;
+  department?: T;
+  level?: T;
+  interests?: T;
+  why?: T;
+  samples?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subscribers_select".
  */
 export interface SubscribersSelect<T extends boolean = true> {
@@ -1384,7 +1439,7 @@ export interface SiteSetting {
    */
   minViewsShown?: number | null;
   /**
-   * Champion TV and the homepage strip show the newest videos from this channel automatically.
+   * LASU Champion TV and the homepage strip show the newest videos from this channel automatically.
    */
   youtubeChannel?: string | null;
   youtubeChannelId?: string | null;

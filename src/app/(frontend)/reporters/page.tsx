@@ -32,6 +32,12 @@ export default async function ReportersPage() {
       <section className="wrap page-head">
         <h1 className="page-title">Our Reporters</h1>
         <p className="standfirst">The student journalists behind LASU Champion.</p>
+        <p className="reporters-join">
+          Want to write for us?{' '}
+          <Link href="/reporters/apply" className="btn">
+            Join as a reporter
+          </Link>
+        </p>
       </section>
       <section className="wrap section" aria-label="Reporters">
         <div className="reporter-grid">{active.map(card)}</div>

@@ -33,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...albums.map((a) => ({ url: `${site}/gallery/${a.slug}`, lastModified: a.updatedAt, priority: 0.4 })),
     { url: `${site}/ambassadors`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${site}/reporters`, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${site}/reporters/apply`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${site}/advertise`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${site}/contact`, changeFrequency: 'yearly', priority: 0.3 },
     ...reporters.filter((r) => r.storyCount > 0).map((r) => ({ url: `${site}/reporters/${r.slug}`, priority: 0.3 })),

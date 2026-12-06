@@ -101,6 +101,43 @@ export async function sendEnquiryAlert(doc: {
   })
 }
 
+export async function sendReporterApplicationAlert(doc: {
+  id: string | number
+  name: string
+  email: string
+  phone?: string | null
+  faculty?: string | null
+  department?: string | null
+  level?: string | null
+  interests?: string | null
+  why: string
+  samples?: string | null
+}) {
+  const to = process.env.ENQUIRY_NOTIFY_EMAIL
+  if (!to) return false
+  const rows = [
+    ['Name', doc.name],
+    ['Email', doc.email],
+    ['Phone', doc.phone ?? ''],
+    ['Faculty', doc.faculty ?? ''],
+    ['Department', doc.department ?? ''],
+    ['Level', doc.level ?? ''],
+    ['Would cover', doc.interests ?? ''],
+  ]
+    .filter(([, v]) => v)
+    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:${MUTED}">${k}</td><td>${escape(String(v))}</td></tr>`)
+    .join('')
+  return sendEmail({
+    to,
+    replyTo: doc.email,
+    subject: `Reporter application from ${doc.name}`,
+    html: layout(`<p style="margin:0 0 16px">Someone applied to write for LASU Champion.</p>
+<table role="presentation" style="font-size:15px;margin-bottom:16px">${rows}</table>
+<p style="white-space:pre-line;margin:0 0 20px">${escape(doc.why)}</p>
+<a href="${siteUrl()}/admin/collections/reporter-applications/${doc.id}" style="color:${RED};font-weight:bold">Review the application</a>`),
+  })
+}
+
 export const issueEmail = (
   to: string,
   issue: { title: string; issueNumber: number; summary?: string | null; slug: string },

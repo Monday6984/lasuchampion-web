@@ -68,3 +68,36 @@ export async function submitEnquiry(_prev: FormState, form: FormData): Promise<F
   })
   return { ok: true, message: type }
 }
+
+export async function submitReporterApplication(_prev: FormState, form: FormData): Promise<FormState> {
+  if (str(form, 'website')) return { ok: true, message: 'Thanks — we have it.' } // honeypot
+  const name = str(form, 'name', 200)
+  const email = str(form, 'email', 200).toLowerCase()
+  const why = str(form, 'why', 3000)
+  if (!name || !why) return { ok: false, message: 'Please add your name and tell us why you want to join.' }
+  if (!isEmail(email)) return { ok: false, message: 'Please enter a valid email address.' }
+  if (await tooMany('reporter-apply', 3, 60 * 60_000)) return { ok: false, message: 'Too many applications from here. Please try again later.' }
+
+  const p = await payload()
+  const pending = await p.count({
+    collection: 'reporter-applications',
+    where: { and: [{ email: { equals: email } }, { status: { equals: 'new' } }] },
+  })
+  if (pending.totalDocs > 0) return { ok: true, message: 'We already have your application and will be in touch.' }
+  await p.create({
+    collection: 'reporter-applications',
+    data: {
+      name,
+      email,
+      why,
+      phone: str(form, 'phone', 50) || undefined,
+      faculty: str(form, 'faculty', 200) || undefined,
+      department: str(form, 'department', 200) || undefined,
+      level: str(form, 'level', 50) || undefined,
+      interests: str(form, 'interests', 300) || undefined,
+      samples: str(form, 'samples', 8000) || undefined,
+      status: 'new',
+    },
+  })
+  return { ok: true, message: 'Thanks for applying. An editor will review your application and contact you by email or WhatsApp.' }
+}
