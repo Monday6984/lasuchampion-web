@@ -183,6 +183,21 @@ export default async function HomePage() {
         </section>
       )}
 
+      {(settings.social ?? []).length > 0 && (
+        <section aria-labelledby="follow-h" className="wrap follow-strip">
+          <h2 id="follow-h" className="follow-strip__title">
+            Follow LASU Champion
+          </h2>
+          <div className="follow-strip__links">
+            {(settings.social ?? []).map((s) => (
+              <a key={s.id ?? s.url} href={s.url} target="_blank" rel="noreferrer" className="pill">
+                {s.label}
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section id="join" aria-labelledby="join-h" className="wrap join">
         <div className="join__box">
           <div className="join__copy">

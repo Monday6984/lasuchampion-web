@@ -146,7 +146,7 @@ export const SECTIONS: SectionDef[] = [
   {
     name: 'Lifestyle',
     slug: 'lifestyle',
-    description: 'The world, travel, celebrities and technology.',
+    description: 'Fashion, food, sport, travel, celebrities, technology and the wider world.',
     menu: false,
     home: false,
     legacy: [],
@@ -155,6 +155,9 @@ export const SECTIONS: SectionDef[] = [
       ['Travel', 'travel', ['travel-world']],
       ['Celebrity', 'celebrity'],
       ['Technology', 'technology'],
+      ['Fashion', 'fashion'],
+      ['Food', 'food'],
+      ['Sport', 'sport'],
     ],
   },
 ]
@@ -172,6 +175,7 @@ const social = [
   { label: 'YouTube', url: 'https://www.youtube.com/@LASUChampionTV' },
   { label: 'X', url: 'https://x.com/LASUChampion' },
   { label: 'TikTok', url: 'https://www.tiktok.com/@lasuchampion' },
+  { label: 'WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbEG4gX6WaKwU0kaCF15' },
 ]
 
 export async function loadSections(payload: Payload) {

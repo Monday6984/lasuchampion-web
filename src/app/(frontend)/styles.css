@@ -3332,3 +3332,29 @@ h4 {
   gap: 10px;
   line-height: 1.5;
 }
+
+/* Share: note shown after copying a link for Instagram / TikTok. */
+.share__hint {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Homepage: follow links (TikTok, WhatsApp Channel and the rest from Site settings → Social). */
+.follow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-top: 40px;
+}
+.follow-strip__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 22px;
+}
+.follow-strip__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

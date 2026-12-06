@@ -59,7 +59,7 @@ export async function Footer() {
             </a>
           ))}
           <a href="/rss.xml">RSS</a>
-          <a href="/admin">Staff login</a>
+          <a href="/admin">Admin login</a>
         </nav>
       </div>
     </footer>
