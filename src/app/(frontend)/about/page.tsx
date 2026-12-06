@@ -35,14 +35,6 @@ export default async function AboutPage() {
 
       <section aria-labelledby="story-h" className="story-band">
         <div className="wrap founder">
-          <figure className="founder__card">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={founder.photo} alt={founder.name} width={640} height={800} />
-            <figcaption>
-              <strong>{founder.name}</strong>
-              <span>{founder.title}</span>
-            </figcaption>
-          </figure>
           <div className="founder__story">
             <span className="kick">Our story</span>
             <h2 id="story-h" className="hd hd-xl">
@@ -69,6 +61,14 @@ export default async function AboutPage() {
                 </span>
               </p>
             </details>
+            <figure className="founder__byline">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={founder.photo} alt={founder.name} width={240} height={300} loading="lazy" />
+              <figcaption>
+                <strong>{founder.name}</strong>
+                <span>{founder.title}</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
 

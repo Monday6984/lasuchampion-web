@@ -3283,3 +3283,33 @@ h4 {
   padding-bottom: 56px;
   border-top: 1px solid var(--rule, #ddd);
 }
+
+/* About: the founder's photo sits under his story as a small byline, not beside it. */
+.founder__byline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.founder__byline img {
+  width: 96px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex: none;
+}
+.founder__byline figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.founder__byline figcaption strong {
+  font-family: var(--font-head);
+  font-size: 19px;
+}
+.founder__byline figcaption span {
+  font-size: 14px;
+  color: var(--muted);
+}

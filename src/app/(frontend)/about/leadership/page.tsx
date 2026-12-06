@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 import { AboutTabs } from '@/components/site/AboutTabs'
 import { getExcos, getSettings, mediaUrl } from '@/lib/data'
@@ -116,7 +115,7 @@ export default async function LeadershipPage() {
           <span className="kick kick--sm">Founder</span>
           <strong className="hd hd-m">{founder.name}</strong>
           <p className="meta">
-            Conceived the vision in 1987 and revived the club in 2025. <Link href="/about">Read his story</Link>
+            Conceived the vision in 1987 and revived the club in 2025.
           </p>
         </div>
       </section>
