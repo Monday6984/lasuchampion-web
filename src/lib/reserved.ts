@@ -19,6 +19,7 @@ export const RESERVED_SLUGS = new Set([
   'robots.txt',
   'rss.xml',
   'search',
+  'share-image',
   'signup',
   'sitemap.xml',
   'tv',
