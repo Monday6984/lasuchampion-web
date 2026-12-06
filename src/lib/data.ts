@@ -287,9 +287,24 @@ export async function getActiveAds(placement: 'home' | 'home-2' | 'article' | 's
 
 // ---------- helpers ----------
 
-export const mediaUrl = (media: number | Media | null | undefined, size?: 'card' | 'hero' | 'cover' | 'thumb' | 'gallery') => {
+export const mediaUrl = (media: number | Media | null | undefined, size?: 'card' | 'hero' | 'cover' | 'thumb' | 'gallery' | 'og') => {
   if (!media || typeof media !== 'object') return null
   return (size && media.sizes?.[size]?.url) || media.url || null
+}
+
+/**
+ * The picture used when a page is shared on WhatsApp, Facebook, X or LinkedIn: the 1200×630 "og" copy
+ * (made on upload), else the 800×500 card copy. Falls back to the site's default share image.
+ */
+export const shareImage = (media: number | Media | null | undefined, alt?: string) => {
+  if (media && typeof media === 'object') {
+    for (const size of ['og', 'card'] as const) {
+      const s = media.sizes?.[size]
+      if (s?.url) return [{ url: s.url, width: s.width ?? undefined, height: s.height ?? undefined, alt: media.alt || alt }]
+    }
+    if (media.url) return [{ url: media.url, width: media.width ?? undefined, height: media.height ?? undefined, alt: media.alt || alt }]
+  }
+  return [{ url: '/brand/og-default.jpg', width: 1200, height: 630, alt: 'LASU Champion' }]
 }
 
 export const formatDate = (iso: string | null | undefined, opts: Intl.DateTimeFormatOptions = {}) =>

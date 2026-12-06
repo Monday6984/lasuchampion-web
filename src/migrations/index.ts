@@ -3,6 +3,7 @@ import * as migration_20261201_124816_gallery from './20261201_124816_gallery';
 import * as migration_20261201_133037_leadership_groups from './20261201_133037_leadership_groups';
 import * as migration_20261201_135640_home_ad_2 from './20261201_135640_home_ad_2';
 import * as migration_20261206_185114_reporter_applications from './20261206_185114_reporter_applications';
+import * as migration_20261206_194136_media_og_size from './20261206_194136_media_og_size';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261206_185114_reporter_applications.up,
     down: migration_20261206_185114_reporter_applications.down,
-    name: '20261206_185114_reporter_applications'
+    name: '20261206_185114_reporter_applications',
+  },
+  {
+    up: migration_20261206_194136_media_og_size.up,
+    down: migration_20261206_194136_media_og_size.down,
+    name: '20261206_194136_media_og_size'
   },
 ];

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { type GalleryPhoto, GalleryGrid } from '@/components/site/GalleryGrid'
-import { albumCover, formatDate, getAlbumBySlug, getAlbums, mediaUrl } from '@/lib/data'
+import { albumCover, formatDate, getAlbumBySlug, getAlbums, mediaUrl, shareImage } from '@/lib/data'
 import type { Media } from '@/payload-types'
 
 export const revalidate = 300
@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${album.title} · Gallery`,
     description: album.description || `Photos: ${album.title}.`,
-    openGraph: cover ? { images: [mediaUrl(cover, 'card') as string] } : undefined,
+    openGraph: { siteName: 'LASU Champion', url: `/gallery/${album.slug}`, title: album.title, images: shareImage(cover, album.title) },
+    twitter: { card: 'summary_large_image', title: album.title, images: shareImage(cover, album.title) },
   }
 }
 

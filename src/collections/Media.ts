@@ -36,6 +36,8 @@ export const Media: CollectionConfig = {
       { name: 'cover', width: 720, height: 960, position: 'centre' },
       // Gallery thumbnails keep each photo's own shape (no crop).
       { name: 'gallery', width: 800, height: undefined },
+      // Link previews on WhatsApp, Facebook, X and LinkedIn: their preferred 1200×630, kept small for WhatsApp.
+      { name: 'og', width: 1200, height: 630, position: 'centre', formatOptions: { format: 'jpeg', options: { quality: 78 } } },
     ],
     adminThumbnail: 'card',
     focalPoint: true,

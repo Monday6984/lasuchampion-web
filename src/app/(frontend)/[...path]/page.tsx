@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 
 import { SectionPage } from '@/components/pages/SectionPage'
 import { StoryPage } from '@/components/pages/StoryPage'
-import { getSectionBySlug, getStoryBySlug, getTagBySlug, mediaUrl } from '@/lib/data'
+import { getSectionBySlug, getStoryBySlug, getTagBySlug, mediaUrl, shareImage } from '@/lib/data'
 import { findLegacy } from '@/lib/legacy'
 
 /**
@@ -58,13 +58,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (r.kind === 'story') {
     const post = await getStoryBySlug(r.slug)
     if (!post) return {}
-    const img = mediaUrl(post.cover, 'hero')
+    const images = shareImage(post.cover, post.title)
     return {
       title: post.title,
       description: post.excerpt,
       alternates: { canonical: `/${post.slug}` },
-      openGraph: { type: 'article', title: post.title, description: post.excerpt, publishedTime: post.publishedAt, images: img ? [img] : undefined },
-      twitter: { card: 'summary_large_image', title: post.title, description: post.excerpt, images: img ? [img] : undefined },
+      openGraph: {
+        type: 'article',
+        siteName: 'LASU Champion',
+        url: `/${post.slug}`,
+        title: post.title,
+        description: post.excerpt ?? undefined,
+        publishedTime: post.publishedAt ?? undefined,
+        images,
+      },
+      twitter: { card: 'summary_large_image', site: '@LASUChampion', title: post.title, description: post.excerpt ?? undefined, images },
     }
   }
   if (r.kind === 'section') {
