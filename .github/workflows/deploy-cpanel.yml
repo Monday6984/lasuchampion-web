@@ -6,7 +6,7 @@
 # Repository settings → Secrets and variables → Actions:
 #   Variables: CPANEL_HOST (e.g. server123.host.com), CPANEL_USER (cPanel username),
 #              CPANEL_PORT (SSH port, usually 22 or 21098), CPANEL_APP_DIR (e.g. lasuchampion-app),
-#              SITE_URL (e.g. https://new.lasuchampion.com)
+#              (the health check uses https://lasuchampion.com)
 #   Secret:    CPANEL_SSH_KEY (the private key whose public half is authorised in cPanel → SSH Access)
 #
 # The site's settings live only on the server, in <CPANEL_APP_DIR>/.env. The build fetches that file
@@ -77,10 +77,12 @@ jobs:
           ssh cpanel "set -e; cd '$APP_DIR'; rm -rf build-old; if [ -d build ]; then mv build build-old; fi; mv build-new build; mkdir -p tmp; touch tmp/restart.txt"
 
       - name: Check the site is up
-        if: ${{ vars.SITE_URL != '' }}
+        env:
+          # The live address since the move from new.lasuchampion.com. A SITE_URL repository variable is no longer needed.
+          SITE: https://lasuchampion.com
         run: |
           for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${{ vars.SITE_URL }}/" || true)
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$SITE/" || true)
             echo "Attempt $i: HTTP $code"
             if [ "$code" = "200" ]; then exit 0; fi
             sleep 10
