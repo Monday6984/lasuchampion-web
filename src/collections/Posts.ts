@@ -19,7 +19,7 @@ export const Posts: CollectionConfig = {
     useAsTitle: 'title',
     group: 'Content',
     defaultColumns: ['title', 'section', 'author', 'publishedAt', '_status', 'views'],
-    description: 'Every story belongs to one section. Publish with a future "Publish on" date to schedule it.',
+    description: 'Every story has a main section and can also show in other sections. Publish with a future "Publish on" date to schedule it.',
     listSearchableFields: ['title', 'excerpt'],
     preview: (doc) => `${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/${doc.slug}`,
   },
@@ -64,18 +64,40 @@ export const Posts: CollectionConfig = {
         description: 'A future date schedules the story. It stays hidden until then.',
       },
     },
-    { name: 'section', type: 'relationship', relationTo: 'sections', required: true, admin: { position: 'sidebar' } },
+    {
+      name: 'section',
+      label: 'Main section',
+      type: 'relationship',
+      relationTo: 'sections',
+      required: true,
+      admin: { position: 'sidebar', description: 'Sets the story’s label and breadcrumb.' },
+    },
+    {
+      name: 'alsoIn',
+      label: 'Also show in',
+      type: 'relationship',
+      relationTo: 'sections',
+      hasMany: true,
+      admin: { position: 'sidebar', description: 'Other sections whose pages should list this story too.' },
+      // Don't offer the main section again.
+      filterOptions: ({ siblingData }) => {
+        const section = (siblingData as { section?: unknown })?.section
+        const id = section && typeof section === 'object' ? (section as { id: number }).id : section
+        return id ? { id: { not_equals: id } } : true
+      },
+    },
     {
       name: 'tags',
       type: 'relationship',
       relationTo: 'tags',
       hasMany: true,
-      admin: { position: 'sidebar', description: 'Labels inside the section, e.g. ASUU, Senate, Birthday.' },
-      // Only offer tags that belong to the chosen section.
+      admin: { position: 'sidebar', description: 'Labels inside the story’s sections, e.g. ASUU, Senate, Fashion.' },
+      // Only offer tags that belong to the story's sections.
       filterOptions: ({ siblingData }) => {
-        const section = (siblingData as { section?: unknown })?.section
-        const id = section && typeof section === 'object' ? (section as { id: number }).id : section
-        return id ? { section: { equals: id } } : true
+        const data = siblingData as { section?: unknown; alsoIn?: unknown[] }
+        const idOf = (x: unknown) => (x && typeof x === 'object' ? (x as { id: number }).id : (x as number))
+        const ids = [data?.section, ...(data?.alsoIn ?? [])].map(idOf).filter(Boolean)
+        return ids.length ? { section: { in: ids } } : true
       },
     },
     {

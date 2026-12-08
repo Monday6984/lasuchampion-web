@@ -62,7 +62,7 @@ const idOf = (x: { id: number } | number | null | undefined) => (x && typeof x =
 export async function getStories(opts: StoryQuery = {}) {
   const p = await payload()
   const and: Where[] = [liveStories()]
-  if (opts.section) and.push({ section: { equals: idOf(opts.section) } })
+  if (opts.section) and.push({ or: [{ section: { equals: idOf(opts.section) } }, { alsoIn: { contains: idOf(opts.section) } }] })
   if (opts.tag) and.push({ tags: { contains: idOf(opts.tag) } })
   if (opts.author) and.push({ author: { equals: idOf(opts.author) } })
   if (opts.exclude?.length) and.push({ id: { not_in: opts.exclude } })

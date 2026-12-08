@@ -216,8 +216,15 @@ async function sectionAndTags(payload: Payload, categories: { name: string; slug
     sections.docs.find((s) => s.slug === 'campus') ||
     sections.docs[0]
   if (!section) throw new Error('No sections exist yet. Restart the site once so the starting sections are created.')
-  const tagIds = [...new Set(matchedTags.filter((t) => sectionId(t) === section!.id).map((t) => t.id))]
-  return { sectionId: section.id, tagIds }
+  // Other categories' sections become "Also show in".
+  const otherSections = new Set<number>()
+  for (const t of matchedTags) if (sectionId(t) !== section.id) otherSections.add(sectionId(t))
+  for (const slug of slugs) {
+    const s = sections.docs.find((x) => x.slug === slug || (x.legacySlugs ?? []).includes(slug))
+    if (s && s.id !== section.id) otherSections.add(s.id)
+  }
+  const tagIds = [...new Set(matchedTags.map((t) => t.id))]
+  return { sectionId: section.id, alsoIn: [...otherSections], tagIds }
 }
 
 /** The old post's author becomes a reporter (staff account) so the story keeps its byline and author page. */
@@ -385,7 +392,7 @@ export async function importWordPressPost(payload: Payload, post: WpPost): Promi
   tidyUploads(body.root as unknown as LexNode)
   liftUploads(body.root as unknown as LexNode)
 
-  const [{ sectionId, tagIds }, authorId, slug] = await Promise.all([
+  const [{ sectionId, alsoIn, tagIds }, authorId, slug] = await Promise.all([
     sectionAndTags(payload, post.categories),
     findOrCreateReporter(payload, post.author),
     freeSlug(payload, post.slug || title),
@@ -410,6 +417,7 @@ export async function importWordPressPost(payload: Payload, post: WpPost): Promi
       slug,
       publishedAt: post.date,
       section: sectionId,
+      alsoIn,
       tags: tagIds,
       storyType: 'news',
       author: authorId,

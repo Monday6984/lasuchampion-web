@@ -173,7 +173,7 @@ export interface MemberAuthOperations {
   };
 }
 /**
- * Every story belongs to one section. Publish with a future "Publish on" date to schedule it.
+ * Every story has a main section and can also show in other sections. Publish with a future "Publish on" date to schedule it.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
@@ -212,9 +212,16 @@ export interface Post {
    * A future date schedules the story. It stays hidden until then.
    */
   publishedAt: string;
+  /**
+   * Sets the story’s label and breadcrumb.
+   */
   section: number | Section;
   /**
-   * Labels inside the section, e.g. ASUU, Senate, Birthday.
+   * Other sections whose pages should list this story too.
+   */
+  alsoIn?: (number | Section)[] | null;
+  /**
+   * Labels inside the story’s sections, e.g. ASUU, Senate, Fashion.
    */
   tags?: (number | Tag)[] | null;
   storyType: 'news' | 'feature' | 'opinion' | 'interview';
@@ -939,6 +946,7 @@ export interface PostsSelect<T extends boolean = true> {
   slug?: T;
   publishedAt?: T;
   section?: T;
+  alsoIn?: T;
   tags?: T;
   storyType?: T;
   author?: T;
