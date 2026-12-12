@@ -343,11 +343,13 @@ h4 {
 }
 .topbar__account {
   display: flex;
+  flex: none;
   gap: 16px;
   margin-left: auto;
 }
 .topbar__link {
   color: #fff;
+  white-space: nowrap;
   min-height: 40px;
   display: inline-flex;
   align-items: center;
@@ -3357,4 +3359,14 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+/* Buttons never break their label over two lines (e.g. "Sign up" on small phones). */
+.btn {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .topbar__account {
+    gap: 12px;
+  }
 }
